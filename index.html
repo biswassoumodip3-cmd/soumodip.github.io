@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Soumodip — Websites for Small Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0d0d0d;
+    --muted: #555;
+    --accent: #1a6bff;
+    --accent2: #ff4d00;
+    --bg: #f5f3ee;
+    --white: #ffffff;
+    --card: #fff;
+    --border: #e0ddd6;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 6%; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 99; }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  nav a.cta-nav { background: var(--ink); color: #fff; padding: 0.55rem 1.3rem; border-radius: 50px; font-size: 0.88rem; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+  nav a.cta-nav:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero { padding: 6rem 6% 5rem; max-width: 860px; }
+  .badge { display: inline-block; background: #fff0eb; color: var(--accent2); font-size: 0.78rem; font-weight: 500; padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; border: 1px solid #ffd4c2; letter-spacing: 0.5px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 1.4rem; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--ink); color: #fff; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 1rem; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-secondary { border: 1.5px solid var(--ink); color: var(--ink); padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 1rem; transition: background 0.2s; }
+  .btn-secondary:hover { background: var(--ink); color: #fff; }
+
+  /* MARQUEE STRIP */
+  .strip { background: var(--ink); color: #fff; padding: 0.9rem 0; overflow: hidden; white-space: nowrap; }
+  .strip-inner { display: inline-block; animation: marquee 18s linear infinite; font-family: 'Syne', sans-serif; font-size: 0.9rem; letter-spacing: 1px; }
+  .strip-inner span { margin: 0 2.5rem; opacity: 0.7; }
+  .strip-inner span.dot { color: var(--accent); opacity: 1; font-size: 1.2rem; margin: 0 1rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* BENEFITS */
+  .section { padding: 5rem 6%; }
+  .section-label { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 3rem; max-width: 500px; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .benefit-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .benefit-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .benefit-card p { font-size: 0.9rem; color: var(--muted); }
+
+  /* SOCIAL PROOF */
+  .proof-section { background: var(--ink); color: #fff; padding: 5rem 6%; }
+  .proof-section .section-label { color: #ff8c60; }
+  .proof-section h2 { color: #fff; }
+  .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .proof-card { background: #1a1a1a; border: 1px solid #333; border-radius: 16px; padding: 1.5rem; }
+  .stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .proof-card p { font-size: 0.92rem; color: #ccc; margin-bottom: 1rem; }
+  .proof-author { font-size: 0.82rem; color: #888; font-weight: 500; }
+
+  /* PRICING */
+  .pricing-box { background: var(--card); border: 2px solid var(--ink); border-radius: 24px; padding: 2.5rem; max-width: 420px; }
+  .pricing-box .price { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -2px; margin: 1rem 0 0.3rem; }
+  .pricing-box .price span { font-size: 1.1rem; font-weight: 400; color: var(--muted); }
+  .pricing-box ul { list-style: none; margin: 1.5rem 0 2rem; }
+  .pricing-box ul li { padding: 0.5rem 0; font-size: 0.95rem; border-bottom: 1px solid var(--border); }
+  .pricing-box ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+  .pricing-note { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+
+  /* CTA SECTION */
+  .cta-section { background: var(--accent); padding: 5rem 6%; text-align: center; }
+  .cta-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 1rem; }
+  .cta-section p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1.05rem; }
+  .btn-white { background: #fff; color: var(--accent); padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: transform 0.2s; display: inline-block; }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Soumodip<span>.</span></div>
+  <a class="cta-nav" href="https://wa.me/919239455457?text=Hi%20Soumodip%2C%20I%20need%20a%20website%20for%20my%20business!" target="_blank">WhatsApp Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🚀 Open for new projects</div>
+  <h1>Websites that get your<br/><em>small business noticed</em></h1>
+  <p>I build clean, fast, professional websites for small businesses — so you can focus on running your business, not building a site.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="https://wa.me/919239455457?text=Hi%20Soumodip%2C%20I%20need%20a%20website%20for%20my%20business!" target="_blank">💬 Get a Free Quote</a>
+    <a class="btn-secondary" href="#pricing">See Pricing</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>FAST DELIVERY</span><span class="dot">●</span>
+    <span>MOBILE FRIENDLY</span><span class="dot">●</span>
+    <span>AFFORDABLE PRICING</span><span class="dot">●</span>
+    <span>SMALL BUSINESS SPECIALIST</span><span class="dot">●</span>
+    <span>CLEAN MODERN DESIGN</span><span class="dot">●</span>
+    <span>FAST DELIVERY</span><span class="dot">●</span>
+    <span>MOBILE FRIENDLY</span><span class="dot">●</span>
+    <span>AFFORDABLE PRICING</span><span class="dot">●</span>
+    <span>SMALL BUSINESS SPECIALIST</span><span class="dot">●</span>
+    <span>CLEAN MODERN DESIGN</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="section">
+  <div class="section-label">Why choose me</div>
+  <h2>Everything your business needs online</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <h3>Fast Delivery</h3>
+      <p>Get your website ready in 3–5 days. No long waiting, no delays.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Your site looks perfect on phones, tablets and desktops — every time.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💰</div>
+      <h3>Affordable Price</h3>
+      <p>Professional quality at a price that makes sense for small businesses.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔧</div>
+      <h3>Free Revisions</h3>
+      <p>Not happy with something? I'll fix it until you love it — no extra charge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="section-label">What clients say</div>
+  <h2>Real results for real businesses</h2>
+  <br/>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="stars">★★★★★</div>
+      <p>"Soumodip built our website in just 4 days. It looks amazing and our customers love it!"</p>
+      <div class="proof-author">— Local Retail Shop Owner</div>
+    </div>
+    <div class="proof-card">
+      <div class="stars">★★★★★</div>
+      <p>"Very professional work at a very reasonable price. Highly recommend for any small business."</p>
+      <div class="proof-author">— Restaurant Owner, Siliguri</div>
+    </div>
+    <div class="proof-card">
+      <div class="stars">★★★★★</div>
+      <p>"Finally have a proper website! Got my first online inquiry within a week of launching."</p>
+      <div class="proof-author">— Freelance Tutor</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>Simple, honest pricing</h2>
+  <div class="pricing-box">
+    <div>Starter Website</div>
+    <div class="price">₹2,999 <span>/ one-time</span></div>
+    <ul>
+      <li>Up to 5 pages</li>
+      <li>Mobile responsive design</li>
+      <li>Contact form included</li>
+      <li>2 free revisions</li>
+      <li>Delivered in 3–5 days</li>
+      <li>WhatsApp support</li>
+    </ul>
+    <a class="btn-primary" href="https://wa.me/919239455457?text=Hi%20Soumodip%2C%20I%20want%20the%20Starter%20Website%20package!" target="_blank" style="display:block;text-align:center;">Get Started →</a>
+    <div class="pricing-note">* Need something bigger? Message me for a custom quote.</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to get your business online?</h2>
+  <p>Message me on WhatsApp — I reply within 1 hour.</p>
+  <a class="btn-white" href="https://wa.me/919239455457?text=Hi%20Soumodip%2C%20I%20need%20a%20website%20for%20my%20business!" target="_blank">💬 Chat on WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2026 Soumodip · Web Developer · +91 92394 55457</p>
+</footer>
+
+</body>
+</html>
